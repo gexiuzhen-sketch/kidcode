@@ -1,0 +1,133 @@
+{
+  "id": "chapter2",
+  "title": "建造你的世界",
+  "subtitle": "进阶逻辑 · 成为建筑大师",
+  "order": 2,
+  "color": "#1976D2",
+  "icon": "🏗️",
+  "description": "掌握条件判断、函数和数据结构，建造更复杂的Minecraft世界！",
+  "totalXP": 450,
+  "lessons": [
+    {
+      "id": "ch2-l1",
+      "title": "聪明的选择",
+      "subtitle": "用 if/else 躲避怪物",
+      "chapterId": "chapter2",
+      "order": 1,
+      "xpReward": 100,
+      "estimatedMinutes": 20,
+      "concepts": ["if/elif/else", "比较运算符", "布尔值", "条件判断"],
+      "gameTask": "让史蒂夫遇到怪物时自动躲避",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## 学会做判断 🤔\n\n生活中我们总是在做判断：\n- **如果**下雨了，**就**带伞\n- **如果**我饿了，**就**吃东西，**否则**继续玩\n\n在Minecraft里：\n- **如果**前面有怪物，**就**躲开\n- **如果**血量低了，**就**吃东西\n\n这就是 **if/else** 语句！"
+        },
+        {
+          "type": "code",
+          "content": "# if/else 基本结构\nhp = 10  # 史蒂夫的血量\n\nif hp > 5:\n    print(\"血量充足，继续冒险！\")\nelse:\n    print(\"血量低！赶快吃东西！\")\n    eat_food()",
+          "language": "python",
+          "caption": "修改 hp 的值，看看会发生什么变化！"
+        },
+        {
+          "type": "text",
+          "content": "## 比较运算符 ⚖️\n\n| 符号 | 意思 | 例子 |\n|------|------|------|\n| `>` | 大于 | `hp > 5` |\n| `<` | 小于 | `hp < 3` |\n| `>=` | 大于等于 | `hp >= 10` |\n| `<=` | 小于等于 | `hp <= 0` |\n| `==` | 等于 | `name == \"史蒂夫\"` |\n| `!=` | 不等于 | `mob != \"僵尸\"` |\n\n⚠️ 注意：`==` 是比较，`=` 是赋值！"
+        },
+        {
+          "type": "text",
+          "content": "## elif —— 多个选择 🔀\n\n```python\nhp = 7\n\nif hp >= 10:\n    print(\"满血！无所畏惧！\")\nelif hp >= 5:\n    print(\"还好，继续战斗！\")\nelif hp >= 2:\n    print(\"快跑！血量危险！\")\nelse:\n    print(\"已阵亡...复活中...\")\n```\n\nPython从上往下检查，找到第一个**True**的条件就执行，然后跳过其他的。"
+        },
+        {
+          "type": "quiz",
+          "content": "hp = 3 时，下面的代码会输出什么？",
+          "question": "hp = 3 时，代码会输出什么？\n\nif hp >= 10:\n    print(\"满血\")\nelif hp >= 5:\n    print(\"一般\")\nelse:\n    print(\"危险\")",
+          "options": ["满血", "一般", "危险", "什么都不输出"],
+          "answer": 2
+        },
+        {
+          "type": "task",
+          "taskDescription": "🎯 任务：写一个史蒂夫的状态判断程序！\n\n根据血量输出不同状态：\n- 血量 >= 10：\"😊 满血状态！\"\n- 血量 >= 5：\"😐 还好，继续！\"\n- 血量 >= 1：\"😨 危险！快吃东西！\"\n- 血量 = 0：\"💀 已阵亡！\"",
+          "starterCode": "hp = 7  # 试试修改这个数字\n\n# 在这里写你的 if/elif/else\nif hp >= 10:\n    print(\"😊 满血状态！\")\n# 补充其他条件...\n",
+          "solution": "hp = 7\n\nif hp >= 10:\n    print(\"😊 满血状态！\")\nelif hp >= 5:\n    print(\"😐 还好，继续！\")\nelif hp >= 1:\n    print(\"😨 危险！快吃东西！\")\nelse:\n    print(\"💀 已阵亡！\")"
+        }
+      ]
+    },
+    {
+      "id": "ch2-l2",
+      "title": "魔法工厂",
+      "subtitle": "用函数批量建造房子",
+      "chapterId": "chapter2",
+      "order": 2,
+      "xpReward": 150,
+      "estimatedMinutes": 25,
+      "concepts": ["def 函数", "参数", "return", "代码复用"],
+      "gameTask": "创建一个建房函数，批量建造村庄",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## 创建你自己的指令！🪄\n\n我们已经用过 `move()`、`print()` 等函数。\n\n现在轮到你**创造自己的函数**了！\n\n函数就像一个**食谱**：\n- 你给它起个名字\n- 写下步骤\n- 以后想用就直接调用！\n\n```python\n# 定义函数\ndef build_wall():\n    for i in range(5):\n        place_block()\n        move(1)\n\n# 调用函数（用3次！）\nbuild_wall()\nbuild_wall()\nbuild_wall()\n```"
+        },
+        {
+          "type": "text",
+          "content": "## 带参数的函数 📦\n\n参数让函数更灵活！就像给食谱的**分量**：\n\n```python\n# 定义一个可以控制长度的建墙函数\ndef build_wall(length):\n    for i in range(length):\n        place_block()\n        move(1)\n\n# 建一堵3块长的墙\nbuild_wall(3)\n\n# 再建一堵8块长的墙\nbuild_wall(8)\n```\n\n`length` 就是参数，每次调用可以传入不同的值！"
+        },
+        {
+          "type": "code",
+          "content": "# 定义一个打招呼的函数\ndef greet(name, language=\"中文\"):\n    if language == \"中文\":\n        print(\"你好，\" + name + \"！\")\n    else:\n        print(\"Hello, \" + name + \"!\")\n\n# 调用函数\ngreet(\"史蒂夫\")\ngreet(\"Steve\", \"英文\")",
+          "language": "python",
+          "caption": "参数也可以有默认值！运行试试看。"
+        },
+        {
+          "type": "text",
+          "content": "## return —— 函数的答案 💬\n\n函数可以**返回**一个结果：\n\n```python\ndef calculate_area(width, height):\n    area = width * height\n    return area  # 把结果返回出去\n\n# 使用返回值\nroom_area = calculate_area(5, 4)\nprint(\"房间面积：\" + str(room_area) + \" 格\")\n```"
+        },
+        {
+          "type": "task",
+          "taskDescription": "🎯 任务：创建一个建房子的函数！\n\n定义函数 `build_house(width, height)`：\n1. 建造地基（向右走 width 步，每步放一个方块）\n2. 建造左墙（向上走 height 步，每步放一个方块）\n3. 建造屋顶和右墙\n4. 调用函数建造一栋 5×4 的房子",
+          "starterCode": "def build_house(width, height):\n    # 建造地基\n    for i in range(width):\n        place_block()\n        move(1)\n    \n    # 建造右墙（先转身）\n    turn_left()\n    for i in range(height):\n        # 补充代码...\n        pass\n    \n    # 建造屋顶\n    # ...\n    \n    # 建造左墙\n    # ...\n\n# 建造房子！\nbuild_house(5, 4)",
+          "solution": "def build_house(width, height):\n    for i in range(width):\n        place_block()\n        move(1)\n    turn_left()\n    for i in range(height):\n        place_block()\n        move(1)\n    turn_left()\n    for i in range(width):\n        place_block()\n        move(1)\n    turn_left()\n    for i in range(height):\n        place_block()\n        move(1)\n    turn_left()\n\nbuild_house(5, 4)"
+        }
+      ]
+    },
+    {
+      "id": "ch2-l3",
+      "title": "物品栏系统",
+      "subtitle": "用列表和字典管理背包",
+      "chapterId": "chapter2",
+      "order": 3,
+      "xpReward": 200,
+      "estimatedMinutes": 30,
+      "concepts": ["list 列表", "dict 字典", "索引", "append()", "len()"],
+      "gameTask": "创建史蒂夫的物品栏管理系统",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## 列表 —— 史蒂夫的背包格 📦\n\n**列表**就像背包里的一排格子，可以存放多个物品：\n\n```python\n# 创建物品列表\ninventory = [\"木头\", \"石头\", \"钻石\", \"苹果\"]\n\n# 取第一个物品（从0开始数！）\nprint(inventory[0])  # 木头\nprint(inventory[2])  # 钻石\n\n# 添加物品\ninventory.append(\"铁锭\")\n\n# 物品数量\nprint(len(inventory))  # 5\n```"
+        },
+        {
+          "type": "code",
+          "content": "# 列表常用操作\nitems = [\"剑\", \"弓\", \"箭\", \"食物\"]\n\n# 遍历所有物品\nprint(\"背包里的物品：\")\nfor item in items:\n    print(\"- \" + item)\n\n# 检查是否有某个物品\nif \"剑\" in items:\n    print(\"\\n准备战斗！⚔️\")\n\n# 删除物品\nitems.remove(\"食物\")\nprint(\"\\n吃完食物后：\", items)",
+          "language": "python",
+          "caption": "试试添加或删除不同的物品！"
+        },
+        {
+          "type": "text",
+          "content": "## 字典 —— 智能物品栏 📖\n\n字典可以记录**物品名**和**数量**的对应关系：\n\n```python\n# 字典：{键: 值}\nbackpack = {\n    \"木头\": 64,\n    \"石头\": 32,\n    \"钻石\": 3,\n    \"食物\": 10\n}\n\n# 查看木头数量\nprint(backpack[\"木头\"])  # 64\n\n# 添加新物品\nbackpack[\"铁锭\"] = 8\n\n# 增加数量\nbackpack[\"钻石\"] += 1\n\n# 显示所有物品\nfor item, count in backpack.items():\n    print(item + \": \" + str(count) + \" 个\")\n```"
+        },
+        {
+          "type": "quiz",
+          "content": "items = [\"苹果\", \"橙子\", \"香蕉\"]\nprint(items[1]) 会输出什么？",
+          "question": "items = [\"苹果\", \"橙子\", \"香蕉\"]\nprint(items[1]) 会输出什么？",
+          "options": ["苹果", "橙子", "香蕉", "1"],
+          "answer": 1
+        },
+        {
+          "type": "task",
+          "taskDescription": "🎯 任务：创建史蒂夫的物品栏管理系统！\n\n1. 创建一个字典记录物品和数量\n2. 写一个函数 `pick_up(item, amount)` 添加物品\n3. 写一个函数 `use_item(item, amount)` 使用物品（数量减少）\n4. 写一个函数 `show_inventory()` 显示所有物品\n5. 模拟：捡起20个木头，使用5个木头，显示物品栏",
+          "starterCode": "# 史蒂夫的物品栏\nbackpack = {\n    \"木头\": 0,\n    \"食物\": 5\n}\n\ndef pick_up(item, amount):\n    # 如果物品已有，增加数量；没有就新建\n    if item in backpack:\n        backpack[item] += amount\n    else:\n        backpack[item] = amount\n    print(f\"捡起了 {amount} 个 {item}\")\n\ndef use_item(item, amount):\n    # 检查是否有足够物品\n    # 补充代码...\n    pass\n\ndef show_inventory():\n    print(\"\\n=== 物品栏 ===\")\n    # 补充代码...\n    pass\n\n# 测试\npick_up(\"木头\", 20)\nuse_item(\"木头\", 5)\nshow_inventory()",
+          "solution": "backpack = {\"木头\": 0, \"食物\": 5}\n\ndef pick_up(item, amount):\n    if item in backpack:\n        backpack[item] += amount\n    else:\n        backpack[item] = amount\n    print(f\"捡起了 {amount} 个 {item}\")\n\ndef use_item(item, amount):\n    if item in backpack and backpack[item] >= amount:\n        backpack[item] -= amount\n        print(f\"使用了 {amount} 个 {item}\")\n    else:\n        print(f\"没有足够的 {item}！\")\n\ndef show_inventory():\n    print(\"\\n=== 物品栏 ===\")\n    for item, count in backpack.items():\n        print(f\"  {item}: {count} 个\")\n\npick_up(\"木头\", 20)\nuse_item(\"木头\", 5)\nshow_inventory()"
+        }
+      ]
+    }
+  ]
+}

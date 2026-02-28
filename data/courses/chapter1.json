@@ -1,0 +1,141 @@
+{
+  "id": "chapter1",
+  "title": "Hello Minecraft World",
+  "subtitle": "编程基础 · 让史蒂夫动起来",
+  "order": 1,
+  "color": "#4CAF50",
+  "icon": "🌱",
+  "description": "学习编程基础知识，用代码控制史蒂夫在Minecraft世界里冒险！",
+  "totalXP": 300,
+  "lessons": [
+    {
+      "id": "ch1-l1",
+      "title": "什么是代码？",
+      "subtitle": "让史蒂夫说话",
+      "chapterId": "chapter1",
+      "order": 1,
+      "xpReward": 50,
+      "estimatedMinutes": 10,
+      "concepts": ["print()", "字符串", "变量"],
+      "gameTask": "让史蒂夫说出一句话",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## 欢迎来到编程世界！ 🎮\n\n想象一下，代码就像给史蒂夫的**指令清单**。\n\n当你在Minecraft里按键移动史蒂夫时，其实游戏在执行一段代码！\n\n今天，我们来学习最重要的第一条指令：**print()**，让史蒂夫大声说话！"
+        },
+        {
+          "type": "text",
+          "content": "## print() 是什么？\n\nprint() 就像一个**大喇叭** 📢\n\n你放什么进去，它就大声说出什么！\n\n```python\nprint(\"Hello, Minecraft!\")\n```\n\n运行这段代码，史蒂夫就会喊出：`Hello, Minecraft!`"
+        },
+        {
+          "type": "code",
+          "content": "print(\"Hello, Minecraft!\")",
+          "language": "python",
+          "caption": "试试运行这段代码，看看史蒂夫说了什么！"
+        },
+        {
+          "type": "text",
+          "content": "## 变量 —— 史蒂夫的背包 🎒\n\n变量就像史蒂夫的**背包格子**，你可以往里面放东西，之后再取出来用！\n\n```python\nname = \"史蒂夫\"\nprint(\"你好，\" + name + \"！\")\n```\n\n这里我们把\"史蒂夫\"放进了 `name` 这个格子里，然后用 print() 取出来说话。"
+        },
+        {
+          "type": "quiz",
+          "content": "下面哪段代码能让史蒂夫说出 \"我爱编程\"？",
+          "question": "下面哪段代码能让史蒂夫说出 '我爱编程'？",
+          "options": [
+            "print(\"我爱编程\")",
+            "say(\"我爱编程\")",
+            "print(我爱编程)",
+            "speak(\"我爱编程\")"
+          ],
+          "answer": 0
+        },
+        {
+          "type": "task",
+          "taskDescription": "🎯 任务：让史蒂夫用代码说出你的名字！\n\n1. 创建一个变量 `name`，把你的名字放进去\n2. 用 print() 让史蒂夫说出：\"你好，[你的名字]！我是一个程序员！\"",
+          "starterCode": "# 把你的名字放进变量\nname = \"在这里写你的名字\"\n\n# 让史蒂夫说话\nprint(\"你好，\" + name + \"！我是一个程序员！\")",
+          "solution": "name = \"小明\"\nprint(\"你好，\" + name + \"！我是一个程序员！\")"
+        }
+      ]
+    },
+    {
+      "id": "ch1-l2",
+      "title": "行动起来！",
+      "subtitle": "控制史蒂夫移动",
+      "chapterId": "chapter1",
+      "order": 2,
+      "xpReward": 100,
+      "estimatedMinutes": 15,
+      "concepts": ["函数", "参数", "move()", "turn_right()", "turn_left()"],
+      "gameTask": "控制史蒂夫走到金色旗帜处",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## 给史蒂夫下达行动指令 🏃\n\n上一节我们学会了让史蒂夫说话，现在让他**动起来**！\n\n我们用**函数**来控制史蒂夫。函数就像一个**按钮**，按一下就执行一个动作：\n\n| 指令 | 效果 |\n|------|------|\n| `move(步数)` | 向前走几步 |\n| `turn_right()` | 向右转 90° |\n| `turn_left()` | 向左转 90° |\n| `place_block()` | 放下一个方块 |"
+        },
+        {
+          "type": "code",
+          "content": "# 让史蒂夫向前走3步\nmove(3)\n\n# 右转\nturn_right()\n\n# 再走2步\nmove(2)",
+          "language": "python",
+          "caption": "运行看看史蒂夫的轨迹！"
+        },
+        {
+          "type": "text",
+          "content": "## 什么是函数？\n\n函数就像一个**食谱** 🍳\n\n- **函数名** = 食谱的名字（比如 `move`）\n- **括号里的数字** = 食谱的参数（比如走几步）\n\n```python\nmove(5)      # 走5步\nmove(1)      # 走1步\nturn_right() # 右转（不需要参数）\n```\n\n每行代码都是一个**指令**，史蒂夫从上到下，一条一条执行！"
+        },
+        {
+          "type": "quiz",
+          "content": "史蒂夫面朝右边，执行 turn_right() 后，他面朝哪个方向？",
+          "question": "史蒂夫面朝右边，执行 turn_right() 后，他面朝哪个方向？",
+          "options": ["向上", "向下", "向左", "还是向右"],
+          "answer": 1
+        },
+        {
+          "type": "task",
+          "taskDescription": "🎯 任务：引导史蒂夫走到金色旗帜！\n\n史蒂夫在左上角，旗帜在右下角。\n帮他找到路：先向右走4步，再向下走3步！\n\n提示：向下走 = 先 turn_right() 再 move()",
+          "starterCode": "# 史蒂夫出发！\n# 第一步：向右走4步\n\n\n# 第二步：转向下方\n\n\n# 第三步：向前走3步\n",
+          "solution": "move(4)\nturn_right()\nmove(3)"
+        }
+      ]
+    },
+    {
+      "id": "ch1-l3",
+      "title": "重复的力量",
+      "subtitle": "用循环自动建造栅栏",
+      "chapterId": "chapter1",
+      "order": 3,
+      "xpReward": 150,
+      "estimatedMinutes": 20,
+      "concepts": ["for 循环", "range()", "缩进", "重复执行"],
+      "gameTask": "用循环建造一排栅栏",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "## 不要重复自己！🔁\n\n想象你要建造10块栅栏。你不会写10遍 `place_block()` 对吗？\n\n**没有循环的做法**（很累！）：\n```python\nplace_block()\nmove(1)\nplace_block()\nmove(1)\nplace_block()\nmove(1)\n# ...重复10次...\n```\n\n**使用循环**（聪明！）：\n```python\nfor i in range(10):\n    place_block()\n    move(1)\n```\n\n只需要4行代码，就完成了同样的事！🎉"
+        },
+        {
+          "type": "text",
+          "content": "## for 循环解析 🔍\n\n```python\nfor i in range(5):\n    print(\"你好！\")\n```\n\n分解一下：\n- `for` — 开始循环\n- `i` — 一个计数器（从0数到4）\n- `in range(5)` — 重复5次\n- `:` — 下面的代码是循环体\n- `    print(\"你好！\")` — **缩进4个空格**，这段代码会重复执行\n\n⚠️ **重要**：缩进是Python的规则！循环体必须向右缩进！"
+        },
+        {
+          "type": "code",
+          "content": "# 打印 1 到 5\nfor i in range(1, 6):\n    print(\"第\" + str(i) + \"步\")\n\nprint(\"完成！\")",
+          "language": "python",
+          "caption": "range(1, 6) 从1数到5。试着修改数字看看效果！"
+        },
+        {
+          "type": "quiz",
+          "content": "range(4) 会循环几次？",
+          "question": "range(4) 会循环几次？",
+          "options": ["3次", "4次", "5次", "1次"],
+          "answer": 1
+        },
+        {
+          "type": "task",
+          "taskDescription": "🎯 任务：建造一排10格长的栅栏！\n\n用 for 循环，让史蒂夫：\n1. 放下一个方块\n2. 向前走一步\n\n重复10次，完美的栅栏就建好了！",
+          "starterCode": "# 用循环建造栅栏\nfor i in range(10):\n    # 在这里放方块\n    \n    # 在这里向前走\n    ",
+          "solution": "for i in range(10):\n    place_block()\n    move(1)"
+        }
+      ]
+    }
+  ]
+}
